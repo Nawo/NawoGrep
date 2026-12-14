@@ -3,6 +3,8 @@
 #include <filesystem>
 #include <string>
 #include <thread>
+#include <utility>
+#include <vector>
 
 struct FindedFiles {
     bool operator<(const FindedFiles& rhs) const;

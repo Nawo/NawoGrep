@@ -1,8 +1,11 @@
 #pragma once
 
+#include <algorithm>
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <cstdlib>
+#include <deque>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -14,6 +17,8 @@
 #include <stack>
 #include <string>
 #include <thread>
+#include <utility>
+#include <vector>
 
 #include "FindedFiles.hpp"
 
@@ -21,8 +26,8 @@ class Grep {
 private:
     // START PROGRAM VARIABLES
     int searchedFiles = 0;
-    int filesWithPattern = 0;
-    int patternsNumber = 0;
+    std::atomic<int> filesWithPattern{0};  // updated from worker threads
+    std::atomic<int> patternsNumber{0};
     int numberOfThreads = 4;
 
     std::string pattern;
@@ -53,8 +58,8 @@ private:
     std::mutex findedFilesMutex;
 
     // TIME VARIABLES
-    std::chrono::time_point<std::chrono::system_clock> startProgramTime;
-    std::chrono::time_point<std::chrono::system_clock> endProgramTime;
+    std::chrono::steady_clock::time_point startProgramTime;
+    std::chrono::steady_clock::time_point endProgramTime;
 
     // FUNCTIONS
     void parseArguments(const int& argc, char* argv[]);
